@@ -22,8 +22,8 @@ jobs:
         with:
           pnpm: no
           command: |
-            npx --yes esbuild --minify --allow-overwrite --legal-comments=none fancyindex.js --outle=./fancyindex.js
-            npx --yes esbuild --minify --allow-overwrite --legal-comments=none style.css --outle=./style.css
+            npx --yes esbuild --minify --allow-overwrite --legal-comments=none fancyindex.js --outfile=./fancyindex.js
+            npx --yes esbuild --minify --allow-overwrite --legal-comments=none style.css --outfile=./style.css
             wget -O format.js https://raw.githubusercontent.com/moaeiou/moaeiou/refs/heads/main/.github/workflows/format.js
             node format.js header.html ./header.html
             node format.js footer.html ./footer.html

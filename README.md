@@ -23,11 +23,10 @@ Make sure you are in the `root` directory set in your nginx configuration, and t
 ```bash
 apt update
 apt install -y wget nginx libnginx-mod-http-fancyindex
-rm -rf ft/ || exit 0
 mkdir -p ft/
 cd ft/
-wget https://github.com/moaeiou/ft/releases/latest/download/ft.tar.zst
-tar -xvf .tar.zst
+wget -O ft.tar.zst https://github.com/moaeiou/ft/releases/latest/download/ft.tar.zst
+tar --zstd -xvf ft.tar.zst
 rm ft.tar.zst
 cd ..
 ```
@@ -35,11 +34,10 @@ cd ..
 ### ⬆️ Update
 
 ```bash
-rm -rf ft/
 mkdir -p ft/
 cd ft/
-wget https://github.com/moaeiou/ft/releases/latest/download/ft.tar.zst
-tar -xvf ft.tar.zst
+wget -O ft.tar.zst https://github.com/moaeiou/ft/releases/latest/download/ft.tar.zst
+tar --zstd -xvf ft.tar.zst
 rm ft.tar.zst
 cd ..
 ```
