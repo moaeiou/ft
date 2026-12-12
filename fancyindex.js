@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const THEME_STORAGE_KEY = "0fi";
+  const THEME_STORAGE_KEY = "ft";
   const ITEMS_PER_PAGE = 100;
 
   {
@@ -45,22 +45,22 @@
 
       const script = document.querySelector('script[src*="fancyindex.js"]');
       const src = script?.getAttribute("src");
-      if (!src) return "/0fi";
+      if (!src) return "/ft";
 
       // Resolve the src the way the browser did, so relative paths such as
       // "fancyindex.js" or "/assets/fancyindex.js" work too.
       try {
         const path = new URL(src, window.location.href).pathname;
         const match = path.match(/^(.*)\/fancyindex\.js$/);
-        return match ? match[1] || "/" : "/0fi";
+        return match ? match[1] || "/" : "/ft";
       } catch {
-        return "/0fi";
+        return "/ft";
       }
     }
 
-    // The theme lives in its own directory (e.g. /0fi), so the site root is
+    // The theme lives in its own directory (e.g. /ft), so the site root is
     // whatever sits above it. Deriving it instead of matching the literal
-    // "/0fi" keeps the theme working under a different name or a sub-path.
+    // "/ft" keeps the theme working under a different name or a sub-path.
     function detectSiteRoot(themeBase) {
       const trimmed = themeBase.replace(/\/+$/, "");
       const separator = trimmed.lastIndexOf("/");

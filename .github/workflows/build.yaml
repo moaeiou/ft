@@ -22,16 +22,16 @@ jobs:
         with:
           pnpm: no
           command: |
-            npx --yes esbuild --minify --allow-overwrite --legal-comments=none fancyindex.js --outfile=./fancyindex.js
-            npx --yes esbuild --minify --allow-overwrite --legal-comments=none style.css --outfile=./style.css
+            npx --yes esbuild --minify --allow-overwrite --legal-comments=none fancyindex.js --outle=./fancyindex.js
+            npx --yes esbuild --minify --allow-overwrite --legal-comments=none style.css --outle=./style.css
             wget -O format.js https://raw.githubusercontent.com/moaeiou/moaeiou/refs/heads/main/.github/workflows/format.js
             node format.js header.html ./header.html
             node format.js footer.html ./footer.html
-            tar -cvf fi.tar.zst --zstd header.html footer.html style.css fancyindex.js
-            ln -s ./fi.tar.zst ./0fi.tar.zst
+            tar -cvf .tar.zst --zstd header.html footer.html style.css fancyindex.js
+            ln -s ./.tar.zst ./ft.tar.zst
           release: yes
           release-tag_name: ${{ steps.version.outputs.version }}
-          release-files: 0fi.tar.zst
+          release-les: ft.tar.zst
           rsync: "yes"
-          rsync-local: fi.tar.zst
+          rsync-local: ft.tar.zst
           rsync-key: ${{ secrets.SSH_KEY }}

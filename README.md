@@ -1,6 +1,6 @@
-# 0FI
+# FT
 
-A FancyIndex theme with no dependencies.
+A FancyIndex theme.
 
 ## 🚀 Features
 
@@ -10,7 +10,7 @@ This is a fork of <https://github.com/Naereen/Nginx-Fancyindex-Theme>.
 - Supports **light and dark themes**, including automatic switching, with no flash on load.
 - Supports searching files on the page and keeping the term in the URL, and you can copy the current URL too.
 - Only **3 steps** to get it running on any device that supports fancyindex and nginx.
-- Very small file size.
+- Size about only **10kb**!
 
 ## 🔧 How to use
 
@@ -18,29 +18,29 @@ If you are not using Debian GNU/Linux, or your package sources do not include th
 
 ### ⬇️ First install
 
-Make sure you are in the `root` directory set in your nginx configuration, and that you are running Debian GNU/Linux 12 or later.
+Make sure you are in the `root` directory set in your nginx configuration, and that you are running Debian GNU/Linux 13 or later.
 
 ```bash
 apt update
 apt install -y wget nginx libnginx-mod-http-fancyindex
-rm -rf 0fi/ || exit 0
-mkdir -p 0fi/
-cd 0fi/
-wget https://github.com/moaeiou/0fi/releases/latest/download/0fi.tar.zst
-tar -xvf 0fi.tar.zst
-rm 0fi.tar.zst
+rm -rf ft/ || exit 0
+mkdir -p ft/
+cd ft/
+wget https://github.com/moaeiou/ft/releases/latest/download/ft.tar.zst
+tar -xvf .tar.zst
+rm ft.tar.zst
 cd ..
 ```
 
 ### ⬆️ Update
 
 ```bash
-rm -rf 0fi/
-mkdir -p 0fi/
-cd 0fi/
-wget https://github.com/moaeiou/0fi/releases/latest/download/0fi.tar.zst
-tar -xvf 0fi.tar.zst
-rm 0fi.tar.zst
+rm -rf ft/
+mkdir -p ft/
+cd ft/
+wget https://github.com/moaeiou/ft/releases/latest/download/ft.tar.zst
+tar -xvf ft.tar.zst
+rm ft.tar.zst
 cd ..
 ```
 
@@ -63,9 +63,9 @@ location ^~ / {
     fancyindex_localtime on;
     fancyindex_show_path off;
     fancyindex_exact_size off;
-    fancyindex_header "/0fi/header.html";
-    fancyindex_footer "/0fi/footer.html";
-    fancyindex_ignore "0fi";
+    fancyindex_header "/ft/header.html";
+    fancyindex_footer "/ft/footer.html";
+    fancyindex_ignore "ft";
 }
 ```
 
