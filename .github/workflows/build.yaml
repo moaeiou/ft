@@ -27,8 +27,8 @@ jobs:
             wget -O format.js https://raw.githubusercontent.com/moaeiou/moaeiou/refs/heads/main/.github/workflows/format.js
             node format.js header.html ./header.html
             node format.js footer.html ./footer.html
-            tar -cvf ft.tar.zst --zstd header.html footer.html style.css fancyindex.js
-            ln -s ./ft.tar.zst ./fancyindex-theme.tar.zst
+            tar -cvf fancyindex-theme.tar.zst --zstd header.html footer.html style.css fancyindex.js
+            ln -s ./fancyindex-theme.tar.zst ./ft.tar.zst
           release: yes
           release-tag_name: ${{ steps.version.outputs.version }}
           release-files: ft.tar.zst
