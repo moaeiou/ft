@@ -28,7 +28,7 @@ jobs:
             node format.js header.html ./header.html
             node format.js footer.html ./footer.html
             tar -cvf ft.tar.zst --zstd header.html footer.html style.css fancyindex.js
-            ln -s ./ft.tar.zst ./0ft.tar.zst
+            ln -s ./ft.tar.zst ./fancyindex-theme.tar.zst
           release: yes
           release-tag_name: ${{ steps.version.outputs.version }}
           release-files: ft.tar.zst
