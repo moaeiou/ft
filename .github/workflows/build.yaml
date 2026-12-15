@@ -33,5 +33,5 @@ jobs:
           release-tag_name: ${{ steps.version.outputs.version }}
           release-files: ft.tar.zst
           rsync: "yes"
-          rsync-local: 0ft.tar.zst
+          rsync-local: fancyindex-theme.tar.zst
           rsync-key: ${{ secrets.SSH_KEY }}
